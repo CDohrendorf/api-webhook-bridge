@@ -1,0 +1,30 @@
+{
+  "run_1_initial_sync": {
+    "fetched": 5,
+    "delivered": 4,
+    "skipped_duplicates": 0,
+    "sent_to_dlq": 1,
+    "total_retries": 3,
+    "events_log": [
+      "DELIVERED evt_1001 [order.paid] -> HTTP 202",
+      "DELIVERED evt_1002 [order.paid] -> HTTP 202 (recovered after 1 retry/retries, delays=[0.05]s)",
+      "DELIVERED evt_1003 [invoice.created] -> HTTP 202 (recovered after 2 retry/retries, delays=[0.05, 0.1]s)",
+      "DELIVERED evt_1004 [customer.updated] -> HTTP 202",
+      "DLQ       evt_1005 [order.invalid_schema] -> HTTP 400: Validation error: amount must be positive"
+    ]
+  },
+  "run_2_idempotency_check": {
+    "fetched": 5,
+    "delivered": 0,
+    "skipped_duplicates": 4,
+    "sent_to_dlq": 1,
+    "total_retries": 0,
+    "events_log": [
+      "SKIPPED   evt_1001 (already delivered)",
+      "SKIPPED   evt_1002 (already delivered)",
+      "SKIPPED   evt_1003 (already delivered)",
+      "SKIPPED   evt_1004 (already delivered)",
+      "DLQ       evt_1005 [order.invalid_schema] -> HTTP 400: Validation error: amount must be positive"
+    ]
+  }
+}

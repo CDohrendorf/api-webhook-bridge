@@ -1,0 +1,6 @@
+event_id,event_type,status,attempts,last_http_status,last_error,updated_at
+evt_1001,order.paid,DELIVERED,1,202,,2026-12-28T04:46:40+00:00
+evt_1002,order.paid,DELIVERED,2,202,,2026-12-28T04:46:40+00:00
+evt_1003,invoice.created,DELIVERED,3,202,,2026-12-28T04:46:40+00:00
+evt_1004,customer.updated,DELIVERED,1,202,,2026-12-28T04:46:40+00:00
+evt_1005,order.invalid_schema,DLQ,2,400,HTTP 400: Validation error: amount must be positive,2026-12-28T04:46:40+00:00
